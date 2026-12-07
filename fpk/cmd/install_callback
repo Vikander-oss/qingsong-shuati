@@ -1,0 +1,10 @@
+#!/bin/bash
+# 安装后初始化数据目录（数据库在首次启动时自动创建）
+set -u
+
+mkdir -p "${TRIM_PKGVAR}" 2>/dev/null
+if [ -d "${TRIM_PKGVAR}" ] && [ "$(id -u)" -eq 0 ] && id "${TRIM_USERNAME:-}" >/dev/null 2>&1; then
+  chown -R "${TRIM_USERNAME}:${TRIM_GROUPNAME:-$TRIM_USERNAME}" "${TRIM_PKGVAR}" 2>/dev/null
+fi
+
+exit 0

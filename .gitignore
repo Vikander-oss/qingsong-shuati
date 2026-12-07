@@ -1,0 +1,19 @@
+# 运行数据与日志（含真实用户账号、题库与备份，不入库）
+data/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 打包暂存目录
+build/fpk_stage/
+
+# 历史安装包只保留最新一版
+dist/*.fpk
+dist/*.fpk.sha256
+!dist/shuati_1.3.4.fpk
+!dist/shuati_1.3.4.fpk.sha256
+
+# 系统文件
+Thumbs.db
+.DS_Store
